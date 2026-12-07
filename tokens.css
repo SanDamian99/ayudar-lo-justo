@@ -1,0 +1,65 @@
+/* «Ayudar lo justo» · Sistema visual «Papel milimetrado» (D1 con el ajuste de §2.1.9)
+   Fuente: 00_canon/CRITERIOS_DISENO.md §2.1. No agregar colores ni familias fuera de esta hoja. */
+
+:root {
+  /* Superficie: papel de ingeniería frío con retícula verde */
+  --papel: #F4F6F1;
+  --papel-2: #E8EDE5;
+  --milimetrado: #D3E2D5;   /* decorativo: retícula, solo en zonas de datos */
+  --linea: #BFD0C3;         /* decorativo: filetes y divisores */
+
+  /* Tinta */
+  --tinta: #1B1E22;         /* texto principal: 15,37:1 sobre papel */
+  --tinta-2: #4B4F56;       /* texto secundario y ejes */
+  --tinta-3: #6B6F76;       /* pies y fuentes; sobre papel-2 solo texto grande */
+
+  /* Calificadores (DC-11): el color nunca va solo, siempre con forma y etiqueta */
+  --experta: #1D4F91;       /* tinta azul · círculo lleno · trazo continuo */
+  --ia: #5F656D;            /* grafito · cuadrado con contorno · trazo punteado */
+  --tu: #BF2F2C;            /* lápiz rojo corrector · triángulo · trazo a mano · único acento */
+
+  /* Tipografía (SIL OFL 1.1, Google Fonts) */
+  --f-humana: "Newsreader", Georgia, serif;                                  /* títulos, citas, cifras grandes */
+  --f-lectura: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; /* cuerpo e interfaz */
+  --f-maquina: "Atkinson Hyperlegible Mono", ui-monospace, monospace;         /* sellos, ejes, marcas de la IA */
+
+  /* Escala móvil (360) · §2.1.3 */
+  --t-display: 44px;  --lh-display: 1.05;
+  --t-titulo: 34px;   --lh-titulo: 1.1;
+  --t-sub: 26px;      --lh-sub: 1.15;
+  --t-cuerpo: 18px;   --lh-cuerpo: 1.55;
+  --t-ui: 17px;
+  --t-etiqueta: 13px; /* mono 500, mayúsculas, +6 % de tracking */
+  --t-pie: 13px;
+
+  /* Espaciado: múltiplos de 4 */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px;
+  --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px;
+
+  /* Movimiento (§2.1.6): ninguna curva con valores fuera de [0, 1] */
+  --ease-entrada: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-transforma: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-salida: cubic-bezier(0.55, 0, 1, 0.45);
+  --d-micro: 150ms; --d-ui: 250ms; --d-entrada: 450ms; --d-datos: 900ms;
+  --d-trazo: 650ms; --d-escalon: 50ms;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --t-display: 60px; --t-titulo: 44px; --t-sub: 32px;
+    --t-cuerpo: 20px; --lh-cuerpo: 1.6; --t-etiqueta: 14px; --t-pie: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-entrada: 200ms; --d-datos: 200ms; --d-trazo: 0ms; --d-escalon: 0ms; }
+}
+
+/* ── Solo ilustración (G2, 7-dic-2026) ──
+   Pieles, pelo y dos pigmentos de vestuario y utilería. Nunca marcan un dato, un calificador ni un estado,
+   y nunca se usan en texto. */
+:root{
+  --ilu-piel-1:#E2B896; --ilu-piel-2:#C9946A; --ilu-piel-3:#A9714B; --ilu-piel-4:#8A5A3C; --ilu-piel-5:#63412E;
+  --ilu-pelo-negro:#1B1E22; --ilu-pelo-castano:#3D2F29; --ilu-pelo-castano-claro:#5C4536; --ilu-pelo-cano:#CDD2CB;
+  --ilu-pino:#6F8B78; --ilu-ocre:#CDB48C; --ilu-pagina:#FFFFFF;
+}

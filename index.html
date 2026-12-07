@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayudar lo justo</title>
+<meta name="description" content="Lo que aprendimos al poner a prueba una IA que califica cómo un adulto acompaña a un niño. Divulgación de una tesis doctoral en psicología (Universidad de La Sabana, 2026).">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ayudar lo justo">
+<meta property="og:description" content="¿Quién te soltó la mano sin dejarte caer? Lo que aprendimos al poner a prueba una IA que califica cómo un adulto acompaña a un niño.">
+<meta property="og:url" content="https://sandamian99.github.io/ayudar-lo-justo/">
+<meta property="og:image" content="https://sandamian99.github.io/ayudar-lo-justo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dibujo de una abuela que lee un cuento con su nieta en el regazo, junto al título «Ayudar lo justo».">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F6F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F6F1'/%3E%3Cpath d='M9 24V8M23 24V8M9 13h14M9 19h14' stroke='%231B1E22' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@font-face{font-family:"Newsreader";font-weight:500;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";font-weight:600;src:url(fonts/newsreader-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Newsreader";font-weight:500;font-style:italic;src:url(fonts/newsreader-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:700;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:500;src:url(fonts/atkinson-hyperlegible-mono-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+*{box-sizing:border-box}
+html{background:var(--papel);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--tinta);font:400 var(--t-cuerpo)/var(--lh-cuerpo) var(--f-lectura);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--tinta);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tu);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.salta{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--papel);padding:8px 12px;z-index:9}
+.salta:focus{left:8px}
+
+/* columna de lectura */
+.col{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:var(--e-8) 0;border-top:1.5px solid var(--tinta)}
+section.sin-filete{border-top:0}
+p{margin:0 0 var(--e-4);max-width:36ch}
+@media (min-width:600px){p{max-width:38ch}}
+.grande{font:500 var(--t-sub)/1.22 var(--f-humana);letter-spacing:-.005em;max-width:24ch}
+h2{margin:0 0 var(--e-5);font:600 var(--t-titulo)/var(--lh-titulo) var(--f-humana);letter-spacing:-.012em;max-width:18ch;text-wrap:balance}
+.ancla{font:600 var(--t-titulo)/1.12 var(--f-humana);letter-spacing:-.012em;margin:var(--e-6) 0;max-width:20ch;text-wrap:balance}
+
+/* sello: tipo de afirmación (DATO / IDEA / CONSEJO / ILUSTRATIVO), siempre visible junto a lo que rotula */
+.sello{display:inline-block;margin:0 0 var(--e-4);padding:5px 9px;border:1.5px solid var(--tinta);font:500 var(--t-etiqueta)/1.3 var(--f-maquina);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);background:var(--papel)}
+.sello .nota{display:block;text-transform:none;letter-spacing:.01em;color:var(--tinta-2)}
+
+/* portada */
+.portada{padding:var(--e-5) 0 var(--e-7);display:grid;gap:var(--e-5)}
+h1{margin:0;font:600 clamp(48px,14vw,76px)/.98 var(--f-humana);letter-spacing:-.02em}
+.gancho{margin:var(--e-3) 0 0;font:italic 500 var(--t-sub)/1.15 var(--f-humana);text-wrap:balance;max-width:20ch}
+.bajada{margin:var(--e-4) 0 0;color:var(--tinta-2);max-width:34ch}
+.seguir{display:inline-flex;gap:var(--e-3);align-items:center;font:700 var(--t-ui)/1.2 var(--f-lectura);color:var(--tinta);text-decoration:none;padding:8px 0}
+
+/* ficha de observación (lámina con retícula: solo donde se mide o se mira) */
+.ficha{margin:0;background:var(--papel);border:1.5px solid var(--tinta);
+  background-image:linear-gradient(var(--milimetrado) 1px,transparent 1px),linear-gradient(90deg,var(--milimetrado) 1px,transparent 1px);background-size:8px 8px;padding:10px 10px 12px}
+.ficha-cab{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:500 var(--t-etiqueta)/1.25 var(--f-maquina);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);padding:0 2px 8px;border-bottom:1.5px solid var(--tinta);margin-bottom:10px}
+.ficha .lienzo{border:1.5px solid var(--tinta);background:var(--papel)}
+.ficha figcaption{margin:10px 2px 0;font:400 var(--t-pie)/1.4 var(--f-lectura);color:var(--tinta-2)}
+
+/* «Para saber más»: desplegable sobrio */
+details{margin:var(--e-5) 0 0;border-top:1.5px solid var(--linea);border-bottom:1.5px solid var(--linea)}
+summary{cursor:pointer;list-style:none;padding:12px 0;font:700 var(--t-ui)/1.3 var(--f-lectura);display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 24px/1 var(--f-maquina);color:var(--tinta-2)}
+details[open] summary::after{content:"−"}
+details .dentro{padding:0 0 var(--e-4);font-size:calc(var(--t-cuerpo) - 2px);color:var(--tinta-2)}
+details .dentro p{max-width:44ch}
+
+/* el juego */
+.juego{margin:var(--e-5) 0 0}
+.items{display:grid;gap:var(--e-4);margin:var(--e-5) 0 0;padding:0;list-style:none}
+.item{border:1.5px solid var(--tinta);background:var(--papel);padding:var(--e-4)}
+.item h3{margin:0 0 4px;font:700 var(--t-ui)/1.3 var(--f-lectura)}
+.item .escala{margin:0 0 var(--e-3);font:400 var(--t-pie)/1.4 var(--f-lectura);color:var(--tinta-2);max-width:none}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e-2)}
+.opciones button{appearance:none;min-height:56px;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font:500 22px/1 var(--f-maquina);cursor:pointer;position:relative;touch-action:manipulation}
+.opciones button small{display:block;margin-top:6px;font:400 12px/1.1 var(--f-lectura);color:var(--tinta-2)}
+.opciones button[aria-pressed="true"]{outline:3px solid var(--tu);outline-offset:-5px}
+.opciones button[aria-pressed="true"]::before{content:"";position:absolute;left:8px;top:8px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--tu)}
+.notas{display:none;margin:var(--e-3) 0 0;padding:var(--e-3) 0 0;border-top:1.5px dashed var(--linea);font:500 15px/1.6 var(--f-maquina)}
+.revelado .notas{display:grid;gap:2px}
+.notas span{display:flex;align-items:center;gap:8px}
+.s-tu,.s-exp,.s-ia{flex:none;display:inline-block}
+.s-tu{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--tu)}
+.s-exp{width:14px;height:14px;border-radius:50%;background:var(--experta)}
+.s-ia{width:14px;height:14px;background:#A3A8AD;border:2px dashed var(--tinta)}
+.veredicto{margin:var(--e-2) 0 0;font:400 var(--t-pie)/1.45 var(--f-lectura);color:var(--tinta)}
+.acciones{display:flex;flex-wrap:wrap;gap:var(--e-3);align-items:center;margin:var(--e-5) 0 0}
+.boton{appearance:none;border:1.5px solid var(--tinta);background:var(--tinta);color:var(--papel);font:700 var(--t-ui)/1 var(--f-lectura);padding:16px 20px;cursor:pointer;min-height:52px}
+.boton[disabled]{background:var(--papel-2);color:var(--tinta-3);border-color:var(--linea);cursor:not-allowed}
+.secundario{appearance:none;border:0;background:none;padding:12px 0;font:400 var(--t-ui)/1.2 var(--f-lectura);color:var(--tinta);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.resultado{margin:var(--e-5) 0 0}
+.resultado[hidden]{display:none}
+
+/* figuras de datos */
+.figura{margin:var(--e-5) 0}
+.figura img{border:1.5px solid var(--tinta)}
+.figura figcaption{margin:var(--e-2) 0 0;font:400 var(--t-pie)/1.45 var(--f-lectura);color:var(--tinta-2);max-width:48ch}
+
+/* tarjetas «Llévatelo» */
+.tarjetas{display:grid;gap:var(--e-4);margin:var(--e-5) 0 0}
+@media (min-width:760px){.tarjetas{grid-template-columns:repeat(3,1fr)}.col.ancha{max-width:1040px}}
+.tarjeta{border:1.5px solid var(--tinta);padding:var(--e-4) var(--e-4) var(--e-5);background:var(--papel)}
+.tarjeta h3{margin:0 0 var(--e-3);font:600 24px/1.15 var(--f-humana)}
+.tarjeta ol{margin:0;padding-left:1.2em;display:grid;gap:var(--e-3)}
+.tarjeta li{max-width:none}
+.alcance{font:400 var(--t-pie)/1.5 var(--f-lectura);color:var(--tinta-2);max-width:50ch}
+
+.cierre{display:flex;flex-wrap:wrap;gap:var(--e-3);margin:var(--e-6) 0 0}
+.cierre a{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--tinta);text-decoration:none;font:700 var(--t-ui)/1 var(--f-lectura)}
+.cierre a.primario{background:var(--tinta);color:var(--papel)}
+footer{padding:var(--e-7) 0 var(--e-8);border-top:1.5px solid var(--tinta);font:400 var(--t-pie)/1.55 var(--f-lectura);color:var(--tinta-2)}
+footer h2{font:700 var(--t-ui)/1.3 var(--f-lectura);margin:var(--e-5) 0 var(--e-2);color:var(--tinta)}
+footer p,footer li{max-width:60ch}
+footer ul{margin:0;padding-left:1.1em}
+.video{display:grid;gap:var(--e-4);margin:var(--e-5) 0 0}
+.video video{width:min(360px,100%);aspect-ratio:9/16;height:auto;border:1.5px solid var(--tinta);background:var(--papel-2)}
+</style>
+</head>
+<body>
+<a class="salta" href="#escena">Saltar al texto</a>
+<main>
+<div class="col">
+
+<section class="portada sin-filete" aria-labelledby="titulo">
+  <figure class="ficha">
+    <div class="ficha-cab"><span>Escena dibujada</span></div>
+    <div class="lienzo"><img src="img/escena-leer.webp" width="1600" height="1120" alt="Dibujo: una abuela sentada en una silla plástica tiene a su nieta en el regazo y le sostiene un libro abierto; la niña señala una página. Una lámpara de arco alumbra el libro." fetchpriority="high"></div>
+    <figcaption>Ninguna imagen muestra a familias reales.</figcaption>
+  </figure>
+  <header>
+    <h1 id="titulo">Ayudar lo justo</h1>
+    <p class="gancho">¿Quién te soltó la mano sin dejarte caer?</p>
+    <p class="bajada">Lo que aprendimos al poner a prueba una IA que califica cómo un adulto acompaña a un niño.</p>
+  </header>
+  <a class="seguir" href="#escena"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 2 C 9 10, 13 18, 11 27 M4 20 L11 27 L18 20" fill="none" stroke="#BF2F2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Empieza por una escena</a>
+</section>
+
+<section id="escena" aria-label="La escena">
+  <p class="grande">Esta noche, en muchas casas, alguien va a leer un cuento o a jugar con un niño.</p>
+  <p>Puede ser una abuela, una mamá, un papá o una tía. En esos minutos pasa algo que la psicología estudia desde hace décadas.</p>
+</section>
+
+<section aria-labelledby="t-importa">
+  <span class="sello">Idea · Wood, Bruner y Ross, 1976</span>
+  <h2 id="t-importa">Ayudar lo justo</h2>
+  <p>Ahí, el adulto puede ayudar lo justo: un poco más cuando el niño se traba, un poco menos cuando avanza. Y va soltando a medida que el niño puede.</p>
+  <p>A esa ayuda, la psicología la llama andamiaje, por el andamio de una obra: una estructura provisional que se ajusta mientras se construye y se retira cuando ya no hace falta. Con una diferencia: aquí quien construye es el niño. El término viene de un estudio de 1976 de David Wood, Jerome Bruner y Gail Ross.</p>
+  <p>Vigotski lo dijo así: lo que un niño puede hacer hoy en colaboración, mañana podrá hacerlo solo. Para eso, la ayuda tiene que irse retirando.</p>
+  <p>Para los programas que acompañan a muchas familias, saber cómo van esos momentos cuesta: hay que grabarlos, verlos y calificarlos, y hay pocas personas formadas para hacerlo.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <span class="sello">Dato de otra fuente · Banco Mundial, 2022</span>
+    <p>Se estima que cerca del 70 % de los niños de países de ingresos bajos y medios no comprende un texto sencillo a los 10 años (Banco Mundial, 2022, citado en la tesis).</p>
+  </div></details>
+</section>
+
+<section aria-labelledby="t-pregunta">
+  <h2 id="t-pregunta" class="ancla">¿Qué tendría que demostrar una IA para que confiemos en sus notas cuando califica cómo un adulto acompaña a un niño?</h2>
+  <p>Esa fue la pregunta de esta tesis doctoral.</p>
+</section>
+
+<section aria-labelledby="t-prueba">
+  <span class="sello">Dato · Colombia, Argentina y Uruguay · por separado</span>
+  <h2 id="t-prueba">La prueba</h2>
+  <p>Para responderla, pusimos a prueba una IA en tres países y con dos actividades: lectura de cuentos en Colombia y juego libre en Argentina y en Uruguay.</p>
+  <p>Usamos Gemini Flash, de Google, en tres versiones de 2024 y 2025 (1.5, 2.0 y 2.5), tal como viene: no se entrenó ningún modelo. Lo que se ajustó fueron las instrucciones y la manera de convertir sus respuestas en notas.</p>
+  <p>Sus notas se compararon con las de personas: en Colombia, grupos de estudiantes entrenados que calificaban por consenso; en Argentina, dos psicólogos especialistas en desarrollo infantil; en Uruguay, evaluadores certificados. Cada país se analizó por separado.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <p>La tesis trata a la IA como un calificador no humano: un calificador más, al que se le exigen las mismas pruebas que a una persona, y nunca un tutor.</p>
+  </div></details>
+</section>
+
+<section aria-labelledby="t-juego">
+  <h2 id="t-juego">Hoy el calificador eres tú</h2>
+  <p>¿Quieres ver por qué esto es difícil? Prueba a calificar esta escena como lo haría una persona formada para hacerlo.</p>
+  <figure class="ficha">
+    <div class="ficha-cab"><span>Escena dibujada</span><span>juego libre</span></div>
+    <div class="lienzo"><img src="img/escena-torre.webp" width="1600" height="1120" loading="lazy" alt="Dibujo: un papá sentado en el piso sostiene con una mano la base de una torre de bloques mientras su hijo de unos dos años, de puntillas, pone el bloque de arriba. El papá lo mira, atento."></div>
+    <figcaption>Escena dibujada: no muestra a ninguna familia real.</figcaption>
+  </figure>
+
+  <div class="juego" id="juego">
+    <p>Califica dos cosas, de 0 a 2.</p>
+    <ol class="items">
+      <li class="item" data-item="0" data-exp="2" data-ia="2">
+        <h3 id="i0">Se mantiene cerca del niño</h3>
+        <p class="escala">0 = no se observa · 1 = apenas o a veces · 2 = claramente o a menudo</p>
+        <div class="opciones" role="group" aria-labelledby="i0">
+          <button type="button" aria-pressed="false" data-v="0">0</button><button type="button" aria-pressed="false" data-v="1">1</button><button type="button" aria-pressed="false" data-v="2">2</button>
+        </div>
+        <div class="notas" aria-live="polite"></div>
+      </li>
+      <li class="item" data-item="1" data-exp="2" data-ia="1">
+        <h3 id="i1">Le explica el porqué</h3>
+        <p class="escala">0 = no se observa · 1 = apenas o a veces · 2 = claramente o a menudo</p>
+        <div class="opciones" role="group" aria-labelledby="i1">
+          <button type="button" aria-pressed="false" data-v="0">0</button><button type="button" aria-pressed="false" data-v="1">1</button><button type="button" aria-pressed="false" data-v="2">2</button>
+        </div>
+        <div class="notas" aria-live="polite"></div>
+      </li>
+    </ol>
+    <div class="acciones">
+      <button type="button" class="boton" id="ver" disabled>Ver las otras notas</button>
+      <button type="button" class="secundario" id="saltar">Prefiero ver el resultado</button>
+    </div>
+    <p class="alcance" style="margin-top:var(--e-3)">Tus respuestas no salen de tu teléfono.</p>
+    <div class="resultado" id="resultado" hidden tabindex="-1">
+      <span class="sello">Ilustrativo · valores de ejemplo, no son datos</span>
+      <p>Así se vería si esta escena siguiera el patrón observado en Uruguay. La IA aparece rotulada «IA · calificador no humano».</p>
+      <p>En las cosas que exigen interpretar, también las personas pueden discrepar entre sí.</p>
+      <p class="grande">¿Te costó más decidir la segunda?</p>
+    </div>
+    <noscript><p class="alcance">Sin JavaScript, el juego no responde. En resumen: en la escena de ejemplo, la referencia experta marca 2 en «Se mantiene cerca del niño» y 2 en «Le explica el porqué»; la IA marca 2 y 1. Son valores de ejemplo, no son datos.</p></noscript>
+  </div>
+</section>
+
+<section aria-labelledby="t-hallazgo">
+  <span class="sello">Dato · Uruguay<span class="nota">dentro de la muestra</span></span>
+  <h2 id="t-hallazgo">Lo que encontramos</h2>
+  <p>En Uruguay, evaluadores certificados calificaron 22 aspectos en videos de un adulto jugando con un niño. Al comparar sus notas con las de la IA, apareció un patrón.</p>
+  <p class="ancla">En Uruguay, cuanto más había que interpretar, más se alejaba la IA de las personas expertas.</p>
+  <p>Las notas se acercaron más en lo que basta con mirar, por ejemplo, si el adulto se mantiene cerca del niño. Se alejaron más en lo que exige interpretar intenciones o emociones, por ejemplo, si le explica el porqué.</p>
+  <figure class="figura">
+    <img src="img/tablero-uruguay.webp" width="1040" height="800" loading="lazy" alt="Esquema en un tablero de dibujo. Tres barras de la IA, una por nivel, que crecen de arriba abajo: lo que basta con mirar es la más corta y lo que exige interpretar, la más larga. Una línea vertical marca poner siempre el promedio de los expertos; las tres barras la pasan, también la de arriba, cuyo exceso está rayado en rojo. Una nota dice: sin probar con videos nuevos.">
+    <figcaption>El largo de cada barra es qué tan lejos quedó la IA de las personas expertas. La línea es poner siempre el promedio de los expertos.</figcaption>
+  </figure>
+  <p>En la escena de ejemplo coincidieron en lo más fácil de ver. En los datos reales, ahí fue donde más se acercaron, pero ni siquiera ahí alcanzó.</p>
+  <p class="grande">Ni en lo más fácil de ver lo hizo mejor que poner siempre el promedio de los expertos.</p>
+  <p>El patrón dice dónde se equivoca menos, no dónde es suficiente.</p>
+  <p>Se observó con los mismos videos con los que se fue ajustando el sistema: falta probarlo con videos nuevos. Además, en el grupo de lo más observable había solo dos de esas 22 cosas, y el patrón no apareció en todas las versiones del sistema.</p>
+  <p>Puede que esas cosas sean difíciles también para las personas; la tesis no pudo comprobarlo.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <p>La lista se llama PICCOLO; en Uruguay se usaron 22 de sus puntos, con 141 videos con nota experta. Error relativo por nivel: 1,16 en lo más observable, 1,51 en el medio y 1,64 en lo que más exige interpretar; un valor de 1 equivale a poner siempre el promedio de los expertos en ese aspecto.</p>
+    <p>El patrón apareció en 4 de las 9 versiones con datos por nivel, entre ellas la última; con cada aspecto como unidad, solo la diferencia entre lo más observable y lo que más exige interpretar fue estadísticamente clara. La tesis llama a este patrón gradiente de inferencia cognitiva.</p>
+  </div></details>
+</section>
+
+<section aria-labelledby="t-matiz">
+  <h2 id="t-matiz">Que suene seguro no es lo mismo que acertar</h2>
+  <p>Hubo otra trampa, más difícil de ver.</p>
+  <span class="sello">Dato · Colombia<span class="nota">dibujo explicativo: no son los videos reales</span></span>
+  <p>En Colombia, con instrucciones más precisas, las notas de la IA se parecieron en promedio a las humanas. Pero, video por video, la nota exacta coincidía con la humana lo mismo que si se hubieran repartido al azar.</p>
+  <figure class="figura">
+    <img src="img/tablero-colombia.webp" width="1040" height="800" loading="lazy" alt="Dibujo explicativo con valores de ejemplo. Arriba, ocho fichas azules de la referencia humana sobre una regla del 1 al 9; abajo, ocho fichas grises de la IA. Los dos promedios quedan cerca, pero los hilos que unen cada par se cruzan y solo uno coincide.">
+    <figcaption>Dibujo explicativo: no son los videos reales.</figcaption>
+  </figure>
+  <span class="sello">Dato · Argentina<span class="nota">dibujo explicativo: no son los videos reales</span></span>
+  <p>En Argentina, en 14 videos, la versión más reciente (Gemini 2.5) parecía tan consistente como un experto, pero lo lograba poniendo casi siempre notas altas, cerca del máximo. Y sus notas no seguían el orden de las del experto: saber la nota de la IA no ayudaba a adivinar la del experto.</p>
+  <figure class="figura">
+    <img src="img/tablero-argentina.webp" width="1040" height="800" loading="lazy" alt="Dibujo explicativo con valores de ejemplo. Las fichas azules del experto se reparten entre 5 y 9; casi todas las fichas grises de la IA se apilan en 9, y los hilos convergen hacia ese punto.">
+    <figcaption>Dibujo explicativo: no son los videos reales.</figcaption>
+  </figure>
+  <span class="sello">Dato · síntesis de los tres estudios</span>
+  <p>Al leer juntos los tres estudios aparece algo más. En los tres países, las notas de la IA quedaron más apretadas que las humanas (en Argentina, con la versión más reciente): distinguían menos entre un video y otro. La forma cambió en cada país: cerca de la nota máxima en Argentina, en la categoría del medio en Uruguay y un poco por debajo de las humanas en Colombia.</p>
+  <p>Un ejemplo de Uruguay: en «habla con tono cálido», los expertos marcaron «claramente» en la mayoría de los casos; la IA marcó casi siempre «a veces».</p>
+  <span class="sello">Idea · argumento de la tesis</span>
+  <p>Y si muchos programas usaran el mismo modelo, sus errores no se compensarían entre sí: irían todos para el mismo lado, y eso cuesta notarlo porque parece acuerdo.</p>
+  <p>En Argentina, cada versión del modelo puntuó distinto, y la más nueva no fue la más cercana a los expertos: con cada versión hay que volver a comprobar.</p>
+  <p class="grande">Que suene seguro no es lo mismo que acertar.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <p>Colombia: 6,33 y 6,25 frente a 6,88, en una escala de 1 a 9, con 51 videos. Argentina: 8,83 de 9 en promedio.</p>
+    <p>Uruguay, «habla con tono cálido»: 72 % frente a 7 % en «claramente», y 93 % frente a 24 % en «a veces»; cifras del manuscrito enviado, cuyo conjunto de pares no quedó registrado.</p>
+    <p>Lo que la tesis propone en su lugar es la confianza calibrada, una idea de los estudios sobre automatización: confiar en una herramienta en la medida en que ha demostrado acertar en esa tarea concreta, ni más ni menos.</p>
+  </div></details>
+</section>
+
+<section aria-labelledby="t-origen">
+  <span class="sello">Dato · piloto, no es un estudio</span>
+  <h2 id="t-origen">Nuestra primera idea no funcionó</h2>
+  <p>Mientras hacíamos estos estudios, probamos otra idea, y no funcionó.</p>
+  <p>En Sabana Centro, entre septiembre de 2024 y abril de 2025, invitamos a 43 familias a recibir por WhatsApp comentarios hechos con IA. Una persona los revisaba antes de enviarlos.</p>
+  <p>Unas 18 interactuaron con los mensajes, 12 enviaron un video y recibieron comentarios, y solo 2 enviaron un segundo video. No se registró por qué las demás no siguieron.</p>
+  <span class="sello">Idea · propuesta de la tesis</span>
+  <p>Mirándolo después, la tesis lo relee así: el piloto se saltó a quienes ya acompañan a las familias. Son los servicios de primera infancia, los programas de visitas a los hogares y los grupos de lectura. Hoy empezaría por ellos.</p>
+  <p>Por eso la tesis ya no propone ofrecer la herramienta directamente a cada familia. Propone integrarla en esos programas, con un profesional que acompaña a la familia y a quien corresponde el juicio.</p>
+</section>
+
+<section aria-labelledby="t-principio">
+  <span class="sello">Idea · propuesta de la tesis</span>
+  <h2 id="t-principio">El principio</h2>
+  <p>La tesis toma una idea clásica, la subsidiariedad: una instancia mayor debe ayudar a las más pequeñas, sin absorber lo que ellas pueden hacer por sí mismas. La aplica a quienes rodean a cada niño: la familia, quien la acompaña y el programa. Y la aplica al diseño de la herramienta: un sistema debe hacer lo que la persona competente no puede hacer sola. No debe absorber lo que esa persona puede y debe hacer por sí misma.</p>
+  <p>A partir del patrón, diseñó una división del trabajo. Lo más observable podría aceptarse con controles; lo intermedio, solo con una comprobación adicional; y lo que más exige interpretar pasaría siempre por una persona. Se diseñó, pero no se puso en marcha.</p>
+  <p>Es la misma lógica del andamiaje.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <p>La tesis propone llamar a esto andamiaje computacional: un apoyo de IA gobernado y subordinado al juicio de las personas a las que ayuda. Quien recibe el andamio es siempre una persona (quien cuida, el profesional o quien califica), nunca la máquina, y la IA nunca se dirige al niño.</p>
+  </div></details>
+  <p style="margin-top:var(--e-6)">Y la idea del andamiaje no se usa solo con niños: también sirve para pensar cómo aprenden jóvenes y adultos.</p>
+  <p>Cuando aprendes algo nuevo te pasa algo parecido: lo que hoy haces con ayuda, mañana puedes hacerlo por tu cuenta, si esa ayuda se va retirando. Lo que te ayuda cuando empiezas puede sobrar, o incluso estorbar, cuando ya sabes.</p>
+  <span class="sello">Dato de otro estudio · Bastani et al., 2025</span>
+  <p>En un experimento de otro equipo, con unos mil estudiantes de secundaria en Turquía, practicar matemáticas con un chatbot sin límites mejoró sus notas mientras lo usaban. Sin él, en el examen les fue peor que a quienes nunca lo habían usado.</p>
+  <details><summary>Para saber más</summary><div class="dentro">
+    <p>Una versión del mismo chatbot diseñada para dar pistas en vez de respuestas no tuvo ese costo; en el examen les fue igual que a quienes no lo usaron. Bastani et al., 2025.</p>
+  </div></details>
+  <p class="grande" style="margin-top:var(--e-6)">El andamio se pone para quitarlo cuando ya no hace falta.</p>
+  <p class="ancla">Ayudar lo justo: hacer lo que el otro no puede, sin quitarle lo que sí puede.</p>
+</section>
+
+<section aria-labelledby="t-video">
+  <h2 id="t-video">El corto, en 90 segundos</h2>
+  <div class="video">
+    <video controls playsinline preload="none" poster="video/portada.jpg" width="720" height="1280" aria-describedby="transcripcion">
+      <source src="video/ayudar-lo-justo.mp4" type="video/mp4">
+    </video>
+    <details id="transcripcion"><summary>Transcripción</summary><div class="dentro"><p>¿Quién te soltó la mano a tiempo? Esta noche, alguien leerá o jugará con un niño. El adulto puede ayudar lo justo: más cuando el niño se traba, menos cuando avanza, y luego suelta. Eso es andamiaje. En un programa con muchas familias, calificar esos momentos cuesta. ¿Qué tendría que demostrar una IA para que confiemos en sus notas? La probamos en tres países: un modelo de Google, usado sin entrenarlo. En Uruguay, cuanto más había que interpretar, más se alejaba la IA de las personas expertas. Ni en lo más fácil de ver lo hizo mejor que poner siempre el promedio de los expertos. Falta probarlo con videos nuevos. Otra trampa: en Colombia, sus notas se parecían en promedio a las humanas, pero coincidían como al azar. En Argentina, la versión de 2025 parecía consistente: casi todo alto, sin seguir al experto. Que suene seguro no es lo mismo que acertar. La tesis propone, solo en el papel, dividir el trabajo: la máquina, donde no alcanzamos; la persona, en el juicio. Al leer con un niño, pregunta, escucha y suelta. Con la IA, intenta tú primero. Ayudar lo justo: hacer lo que el otro no puede, sin quitarle lo que sí puede.</p><p>En pantalla, durante la prueba: «Gemini Flash 1.5, 2.0 y 2.5 · 2024–2025». Durante el juego dramatizado no hay voz: un lápiz rojo califica «Cerca del niño» y «Explica el porqué» (valores de ejemplo, no son datos).</p></div></details>
+  </div>
+</section>
+
+</div>
+
+<div class="col ancha">
+<section aria-labelledby="t-llevatelo">
+  <h2 id="t-llevatelo">Llévatelo</h2>
+  <p class="alcance">La tesis midió; no probó que estos consejos mejoren el desarrollo de los niños.</p>
+  <span class="sello">Consejo · no lo probó esta tesis</span>
+  <div class="tarjetas">
+    <article class="tarjeta"><h3>Para usar la IA</h3><ol>
+      <li>Que suene seguro no es lo mismo que acertar: compara su respuesta con algo que sepas que es cierto.</li>
+      <li>Pídele lo que no puedes hacer por tu cuenta; el juicio sobre una persona no se delega.</li>
+      <li>Si todo sale parecido, sospecha. Y cada versión nueva, vuelve a comprobarla.</li></ol></article>
+    <article class="tarjeta"><h3>Para criar</h3><ol>
+      <li>Conversa el cuento: pregunta, escucha y amplía lo que dijo.</li>
+      <li>Si pregunta o señala, sigue su interés.</li>
+      <li>Ayuda lo justo: un poco más cuando se traba, un poco menos cuando avanza.</li></ol></article>
+    <article class="tarjeta"><h3>Para tu propio desarrollo</h3><ol>
+      <li>Un truco: antes de pedirle la respuesta, intenta tú; pídele pistas.</li>
+      <li>De vez en cuando, hazlo sin ella, para saber qué ya es tuyo.</li>
+      <li>Cuando ya sepas, quita el andamio.</li></ol></article>
+  </div>
+  <div class="cierre">
+    <a class="primario" id="compartir" href="https://wa.me/?text=Ayudar%20lo%20justo%3A%20https%3A%2F%2Fsandamian99.github.io%2Fayudar-lo-justo%2F">Compartir por WhatsApp</a>
+  </div>
+</section>
+</div>
+
+<div class="col">
+<footer>
+  <h2>Créditos</h2>
+  <p>Autor: José David Amorocho-Morales. Director de la tesis: Juan José Giraldo-Huertas.</p>
+  <p>Coautores de los estudios: Lucas G. Gago-Galvagno, Ángel M. Elgier y Natalia A. Mancini (Argentina); Ana Balsa, Juanita Bloomfield, Paula Patrone y Alejandro Cid (Uruguay).</p>
+  <p>Tesis doctoral, Doctorado en Psicología, Universidad de La Sabana, 2026: <i lang="en">Artificial Intelligence as a Non-Human Rater of Early Scaffolding: Measurement, Reliability, and Fairness</i>.</p>
+  <p>Música del video: «Hopeful Warm Music», de andriih (Pixabay).</p>
+  <h2>Fuentes</h2>
+  <ul>
+    <li>Wood, D., Bruner, J. S. y Ross, G. (1976). The role of tutoring in problem solving. <i lang="en">Journal of Child Psychology and Psychiatry</i>, 17(2), 89–100. <a href="https://doi.org/10.1111/j.1469-7610.1976.tb00381.x">doi:10.1111/j.1469-7610.1976.tb00381.x</a></li>
+    <li>Vygotsky, L. S. (1934/1987), p. 211; la cita, según Chaiklin, S. (2003), <i lang="en">The zone of proximal development in Vygotsky’s analysis of learning and instruction</i>.</li>
+    <li>Banco Mundial (2022), citado en la tesis (p. 1).</li>
+    <li>Bastani, H. et al. (2025). Generative AI without guardrails can harm learning. <i lang="en">PNAS</i>, 122(26), e2422633122. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></li>
+    <li>Amorocho-Morales, J. D. (2026). La tesis doctoral citada arriba.</li>
+  </ul>
+</footer>
+</div>
+</main>
+
+<script>
+// El juego: el lector responde antes de ver las otras notas. Nada sale del dispositivo.
+(() => {
+  const juego = document.getElementById("juego");
+  if (!juego) return;
+  const items = [...juego.querySelectorAll(".item")];
+  const ver = document.getElementById("ver"), saltar = document.getElementById("saltar"), res = document.getElementById("resultado");
+  const resp = [null, null];
+  const ESC = ["0", "1", "2"];
+  items.forEach((it, k) => {
+    it.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      if (it.classList.contains("revelado")) return;
+      resp[k] = +b.dataset.v;
+      it.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      ver.disabled = resp.some((v) => v === null);
+    }));
+  });
+  function revelar() {
+    items.forEach((it, k) => {
+      const e = +it.dataset.exp, ia = +it.dataset.ia, tu = resp[k];
+      const notas = it.querySelector(".notas");
+      notas.innerHTML =
+        (tu === null ? "" : `<span><i class="s-tu" aria-hidden="true"></i>tú: ${ESC[tu]}</span>`) +
+        `<span><i class="s-exp" aria-hidden="true"></i>referencia experta: ${ESC[e]}</span>` +
+        `<span><i class="s-ia" aria-hidden="true"></i>IA · calificador no humano: ${ESC[ia]}</span>` +
+        (tu === null ? "" : `<p class="veredicto">${tu === e ? "Coincidiste con la referencia experta." : "No coincidiste con la referencia experta."} ${k === 0
+          ? "Aquí basta con mirar: se ve si el adulto está cerca."
+          : "Aquí hay que interpretar qué intenta el adulto: por eso cuesta más decidir."}</p>`);
+      it.classList.add("revelado");
+      it.querySelectorAll("button").forEach((x) => x.setAttribute("aria-disabled", "true"));
+    });
+    ver.hidden = true; saltar.hidden = true; res.hidden = false; res.focus({ preventScroll: true });
+    res.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  }
+  ver.addEventListener("click", revelar);
+  saltar.addEventListener("click", revelar);
+  // compartir: usa el menú nativo si existe
+  const c = document.getElementById("compartir");
+  if (navigator.share) c.addEventListener("click", (ev) => { ev.preventDefault(); navigator.share({ title: "Ayudar lo justo", url: "https://sandamian99.github.io/ayudar-lo-justo/" }).catch(() => {}); });
+})();
+</script>
+</body>
+</html>
